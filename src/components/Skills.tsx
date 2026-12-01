@@ -19,7 +19,7 @@ export default function Skills() {
           lead="The tools I reach for when building and evaluating models."
         />
 
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-4 sm:grid-cols-2">
           {skills.map((group, i) => (
             <motion.div
               key={group.category}

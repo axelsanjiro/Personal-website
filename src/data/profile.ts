@@ -48,31 +48,44 @@ export type Skill = {
 
 export const skills: Skill[] = [
   {
-    category: "Languages",
+    category: "Programming Languages",
     blurb: "What I write day to day.",
-    items: ["Python", "SQL"],
+    items: ["Python", "JavaScript", "SQL", "Java"],
   },
   {
-    category: "ML & Modeling",
-    blurb: "Where I build and train models.",
-    items: ["Scikit-learn", "TensorFlow", "Keras"],
+    category: "Data & Machine Learning",
+    blurb: "Cleaning the data, then building and training models on it.",
+    items: [
+      "Scikit-learn",
+      "TensorFlow/Keras",
+      "Pandas",
+      "NumPy",
+      "Matplotlib",
+      "OpenCV",
+      "spaCy",
+    ],
   },
   {
-    category: "Data & Analysis",
-    blurb: "Cleaning, shaping, and reading the data.",
-    items: ["Pandas", "NumPy", "Matplotlib"],
+    category: "Tools & Platform",
+    blurb: "Where the work gets written, tracked, and shared.",
+    items: ["Git", "GitHub", "VS Code", "Jupyter Notebook"],
   },
   {
-    category: "Text & Vision",
-    blurb: "Turning language and images into features.",
-    items: ["spaCy", "OpenCV", "TF-IDF"],
-  },
-  {
-    category: "Shipping",
+    category: "Frameworks & Libraries",
     blurb: "Getting a model in front of someone.",
-    items: ["Streamlit", "FastAPI"],
+    items: ["ReactJS", "Tailwind CSS", "FastAPI", "Streamlit"],
   },
 ];
+
+// Tabs shown above the project grid, in display order. "All" is added by the component.
+export const projectCategories = [
+  "Machine Learning",
+  "NLP & Speech",
+  "Computer Vision",
+  "Web & Apps",
+] as const;
+
+export type ProjectCategory = (typeof projectCategories)[number];
 
 export type Project = {
   title: string;
@@ -80,11 +93,42 @@ export type Project = {
   description: string;
   tags: string[];
   year: string;
+  category: ProjectCategory;
   link?: string;
   repo?: string;
 };
 
 export const projects: Project[] = [
+  {
+    title: "Notulen Live: Real-Time Meeting Minutes",
+    summary: "Writes meeting minutes live, offline on a laptop CPU",
+    description:
+      "Transcribes a meeting while people talk and labels who said what, with no cloud speech API. Silero VAD cuts the speech segments, faster-whisper runs two passes (base for a quick preview, small for the final text), and SpeechBrain ECAPA-TDNN matches each voice to enrolled participants. FastAPI streams it over WebSocket to a React UI, where the minutes can be edited and exported to .md, .txt, or .docx.",
+    tags: ["Python", "faster-whisper", "SpeechBrain", "FastAPI", "React"],
+    year: "2026",
+    category: "NLP & Speech",
+    repo: "https://github.com/axelsanjiro/Automated-Notulen-Live",
+  },
+  {
+    title: "Flood Risk Early Warning (Hydrovates)",
+    summary: "Predicts flood risk from open weather data",
+    description:
+      "Built for the International Science and Invention Fair (ISIF) to warn flood-prone communities before conditions get worse, without costly sensors. Open-Meteo weather data becomes rolling 1 to 24 hour rainfall features, and a soft-voting ensemble of Random Forest and XGBoost returns flood probability, risk level, and severity through a FastAPI endpoint.",
+    tags: ["Python", "Scikit-learn", "XGBoost", "FastAPI"],
+    year: "2026",
+    category: "Machine Learning",
+    repo: "https://github.com/axelsanjiro/hydrovates-prediction-model",
+  },
+  {
+    title: "Pit Lane: F1 Pomodoro Timer",
+    summary: "A study timer styled as a race weekend",
+    description:
+      "Focus sessions run like laps: a car drives down the track as the timer counts down, a checkered flag marks each switch to a break, and tasks get tyre-shaped checkboxes. A full-screen cockpit view hides everything but the timer, and guest mode keeps sessions and tasks in the browser, so it works offline with no account.",
+    tags: ["TypeScript", "Next.js", "Tailwind CSS", "Framer Motion"],
+    year: "2026",
+    category: "Web & Apps",
+    repo: "https://github.com/axelsanjiro/f1-pomodoro-timer",
+  },
   {
     title: "Handwritten Prescription Word Classification",
     summary: "Decodes doctors' handwriting on a plain CPU",
@@ -92,6 +136,7 @@ export const projects: Project[] = [
       "Most handwriting OCR needs a GPU. With two teammates, I fused HoG, LBP, Gabor, and Zernike descriptors through PCA into an RBF SVM, trained on 4,680 prescription images across 78 medicine classes: 76.41% accuracy and 76.68% macro F1, in under 49 seconds on an Intel i5.",
     tags: ["Python", "OpenCV", "Scikit-learn"],
     year: "2026",
+    category: "Computer Vision",
     repo: "https://github.com/axelsanjiro/research-methodology-project",
     link: "https://handwritten-prescription-word-recognition.streamlit.app/",
   },
@@ -102,6 +147,7 @@ export const projects: Project[] = [
       "Scores loan applicants by default probability, split temporally so future data never leaks backwards into training. XGBoost, calibrated so a predicted 5% risk matches a real 5% default rate, with SHAP explaining each score and a FastAPI endpoint behind a Streamlit dashboard.",
     tags: ["Python", "XGBoost", "FastAPI", "Streamlit"],
     year: "2026",
+    category: "Machine Learning",
     repo: "https://github.com/axelsanjiro/Credit-Scoring-and-Risk-Analytics",
   },
   {
@@ -111,6 +157,7 @@ export const projects: Project[] = [
       "Ordering too much ties up cash, ordering too little loses the sale. A Random Forest regressor predicts weekly demand from pricing and promotional data, and the Streamlit app updates the forecast as you change those inputs.",
     tags: ["Python", "Scikit-learn", "Streamlit"],
     year: "2026",
+    category: "Machine Learning",
     repo: "https://github.com/axelsanjiro/supply-chain-demand-forecasting",
     link: "https://supply-chain-demand-forecasting.streamlit.app/",
   },
@@ -121,6 +168,7 @@ export const projects: Project[] = [
       "Classifies Spotify lyrics into six emotion categories with TF-IDF features and a LinearSVC classifier. The Streamlit app explores the dataset and predicts on any lyrics you paste in.",
     tags: ["Python", "NLP", "Scikit-learn", "Streamlit"],
     year: "2026",
+    category: "NLP & Speech",
     repo: "https://github.com/axelsanjiro/song-sentiment-analysis",
     link: "https://song-sentiment-analysis.streamlit.app/",
   },
@@ -131,6 +179,7 @@ export const projects: Project[] = [
       "Sorts news into work-related categories (business, technology, politics) and distracting ones (sports, entertainment), then simulates blocking the second group. spaCy and TF-IDF feed Logistic Regression and Naive Bayes, wrapped in a Streamlit dashboard with tuning and a live demo.",
     tags: ["Python", "NLP", "spaCy", "Scikit-learn"],
     year: "2026",
+    category: "NLP & Speech",
     repo:
       "https://github.com/axelsanjiro/content-based-classification-blocking-system",
     link:

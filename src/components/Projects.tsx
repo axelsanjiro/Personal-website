@@ -1,8 +1,21 @@
+import { useState } from "react";
 import { motion } from "framer-motion";
-import { projects } from "../data/profile";
+import { projectCategories, projects } from "../data/profile";
+import type { ProjectCategory } from "../data/profile";
 import SectionHeading from "./SectionHeading";
 
+type Tab = "All" | ProjectCategory;
+
+const tabs: Tab[] = [
+  "All",
+  ...projectCategories.filter((c) => projects.some((p) => p.category === c)),
+];
+
 export default function Projects() {
+  const [active, setActive] = useState<Tab>("All");
+  const visible =
+    active === "All" ? projects : projects.filter((p) => p.category === active);
+
   return (
     <section id="projects" className="px-5 py-20 sm:px-8 sm:py-28">
       <div className="mx-auto max-w-5xl">
@@ -12,8 +25,48 @@ export default function Projects() {
           lead="Machine learning work, mostly ending in something you can open and use."
         />
 
-        <div className="grid gap-5 sm:grid-cols-2">
-          {projects.map((project, i) => (
+        <div
+          role="tablist"
+          aria-label="Project categories"
+          className="mb-8 flex flex-wrap gap-2"
+        >
+          {tabs.map((tab) => {
+            const selected = tab === active;
+            const count =
+              tab === "All"
+                ? projects.length
+                : projects.filter((p) => p.category === tab).length;
+            return (
+              <button
+                key={tab}
+                type="button"
+                role="tab"
+                aria-selected={selected}
+                onClick={() => setActive(tab)}
+                className={`relative isolate rounded-md border px-3.5 py-1.5 text-sm transition-colors ${
+                  selected
+                    ? "border-[var(--accent-soft)] text-[var(--ink)]"
+                    : "border-[var(--line)] text-[var(--ink-soft)] hover:border-[var(--accent-soft)] hover:text-[var(--ink)]"
+                }`}
+              >
+                {selected && (
+                  <motion.span
+                    layoutId="project-tab"
+                    transition={{ type: "spring", stiffness: 400, damping: 34 }}
+                    className="absolute inset-0 -z-10 rounded-md bg-[var(--accent-wash)]"
+                  />
+                )}
+                {tab}
+                <span className="ml-2 font-mono text-xs text-[var(--ink-faint)]">
+                  {count}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        <div key={active} role="tabpanel" className="grid gap-5 sm:grid-cols-2">
+          {visible.map((project, i) => (
             <motion.article
               key={project.title}
               initial={{ opacity: 0, y: 16 }}
